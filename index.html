@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG.dev — Document System</title>
+<meta name="description" content="CG.dev — quotations, invoices & proposals for Cristian Gannaban.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+
+<!-- ===================== LANDING (3D / 8-bit) ===================== -->
+<section id="landing">
+  <canvas id="bg3d"></canvas>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="land-ui">
+    <div class="brandmark">CG<b>.dev</b></div>
+    <h1>DOCUMENT SYSTEM</h1>
+    <p>QUOTATIONS // INVOICES // PROPOSALS</p>
+
+    <form class="login-box" id="loginForm" autocomplete="off">
+      <div class="login-row"><span class="lk">EMAIL</span><input id="username" type="email" autocomplete="username" spellcheck="false"></div>
+      <div class="login-row"><span class="lk">PASS</span><input id="password" type="password" autocomplete="current-password"></div>
+      <div class="login-err" id="loginErr"></div>
+      <button class="enter-btn" id="loginBtn" type="submit">LOG IN</button>
+    </form>
+
+    <button class="enter-btn hidden" id="enterBtn">PRESS START</button>
+    <div class="hint" id="landHint">ENTER YOUR CREDENTIALS</div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<main id="app" class="hidden">
+  <header class="topbar">
+    <div class="brandmark">CG<b>.dev</b></div>
+    <div class="spacer"></div>
+    <div class="crumb" id="crumb"><b>Dashboard</b></div>
+    <div class="spacer"></div>
+    <button class="btn icon sm" id="btnSound" title="Toggle sound"></button>
+    <button class="btn sm ghost" id="btnActivity" title="Activity log">Activity</button>
+    <button class="btn sm ghost" id="btnImport" title="Restore from backup">Import</button>
+    <button class="btn sm ghost" id="btnExport" title="Download a backup of all data">Export</button>
+    <button class="btn sm" id="btnSettings" title="Brand profile">Settings</button>
+    <button class="btn sm ghost" id="btnLogout" title="Sign out">Logout</button>
+  </header>
+
+  <!-- ---------- DASHBOARD ---------- -->
+  <section id="dashboard" class="wrap">
+    <div class="hero">
+      <div>
+        <h2>WELCOME BACK, CRISTIAN</h2>
+        <div class="sub">Create a new document or pick up where you left off.</div>
+      </div>
+    </div>
+
+    <div class="newgrid">
+      <button class="newcard" data-type="quotation">
+        <div class="ic quotation" data-icon="quotation"></div>
+        <h3>New Quotation</h3>
+        <p>Estimate a project with itemized pricing.</p>
+        <span class="go" data-icon="arrow"></span>
+      </button>
+      <button class="newcard" data-type="invoice">
+        <div class="ic invoice" data-icon="invoice"></div>
+        <h3>New Invoice</h3>
+        <p>Bill a client with due date &amp; payment info.</p>
+        <span class="go" data-icon="arrow"></span>
+      </button>
+      <button class="newcard" data-type="proposal">
+        <div class="ic proposal" data-icon="proposal"></div>
+        <h3>New Proposal</h3>
+        <p>Pitch the full scope, timeline &amp; budget.</p>
+        <span class="go" data-icon="arrow"></span>
+      </button>
+    </div>
+
+    <div class="libbar">
+      <h3>Your library</h3>
+      <span class="count-pill"><span id="docCount">0</span> docs</span>
+      <div class="filter-tabs">
+        <button data-f="all" class="active">All</button>
+        <button data-f="quotation">Quotations</button>
+        <button data-f="invoice">Invoices</button>
+        <button data-f="proposal">Proposals</button>
+      </div>
+      <div class="spacer" style="flex:1"></div>
+      <div class="search">
+        <span data-icon="search"></span>
+        <input id="searchInput" placeholder="Search by number, client...">
+      </div>
+    </div>
+
+    <div class="doclist" id="doclist"></div>
+  </section>
+
+  <!-- ---------- EDITOR (built by JS) ---------- -->
+  <section id="editor" class="wrap editor hidden"></section>
+</main>
+
+<!-- print target + toast -->
+<div id="print-root"></div>
+<div id="toast"></div>
+
+<!-- 3D engine (browser CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- Supabase (auth + database + RLS) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+
+<!-- app scripts -->
+<script src="assets/js/sfx.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/templates.js"></script>
+<script src="assets/js/landing3d.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  // fill small inline icons used in static HTML
+  document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICON[el.dataset.icon] || '');
+</script>
+</body>
+</html>

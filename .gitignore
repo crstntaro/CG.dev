@@ -1,0 +1,28 @@
+# ---- Secrets / credentials (NEVER commit) ----
+# your real Supabase URL + anon key
+assets/js/config.js
+.env
+.env.*
+*.local
+# service_role key must NEVER live in this repo
+service-role*.txt
+secrets/
+
+# ---- Local tooling ----
+.claude/
+
+# ---- Backups exported by the app ----
+cgdev-backup-*.json
+
+# ---- Dependencies / build ----
+node_modules/
+dist/
+.cache/
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
