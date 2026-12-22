@@ -2,6 +2,7 @@ import { Workspace, WORKSPACE_KEY } from './workspace.js';
 import { TYPES, CURRENCIES, clone, esc, money, totals, statusOf, dateLabel, timeLabel, today, currencyObject, normalizeDocument, reviewIssues } from './model.js';
 import { ICON, renderPaper } from './paper.js';
 import { editorMarkup, collectEditor, itemsMarkup, sectionsMarkup, reviewMarkup, field, area, select } from './editor.js';
+import { mountWelcome, welcomeType } from './welcome.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -11,6 +12,7 @@ let currentView = 'library', previewFrame;
 try { store.init(); } catch (error) { bootError = error.message; }
 function paintIcons(root = document) { $$('[data-icon]', root).forEach(el => el.innerHTML = ICON[el.dataset.icon] || ''); }
 paintIcons(); $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+const welcome = mountWelcome();
 $('#today-label').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const dirty = () => current && JSON.stringify(current) !== original;
 const reportError = error => { const text = error?.message || 'Something went wrong. Your saved documents are unchanged.'; toast(text, true); const field = $('#editor-error'); if (field) { field.textContent = text; field.hidden = false; } };
@@ -174,10 +176,11 @@ async function handleAction(action, element) {
   if (action === 'raw-backup') { const text = localStorage.getItem(WORKSPACE_KEY); if (!text) throw Error('No saved workspace was found.'); download(`cgdev-recovery-${today()}.json`, text); toast('Saved data downloaded without changing the workspace.'); return; }
   if (action === 'enter') return enterWorkspace();
   if (action === 'sample') { if (current && !await canLeave()) return; return enterWorkspace(true); }
-  if (action === 'home') { if (!await canLeave()) return; current = null; $('#welcome').hidden = false; $('#workspace').hidden = true; $('.skip-link').href = '#main-content'; history.replaceState(null, '', '#welcome'); $('#welcome-title').setAttribute('tabindex', '-1'); $('#welcome-title').focus(); window.scrollTo(0, 0); return; }
+  if (action === 'home') { if (!await canLeave()) return; current = null; $('#welcome').hidden = false; $('#workspace').hidden = true; $('.skip-link').href = '#main-content'; history.replaceState(null, '', '#welcome'); $('#welcome-title').setAttribute('tabindex', '-1'); $('#welcome-title').focus(); window.scrollTo(0, 0); requestAnimationFrame(welcome.fit); return; }
   if (action === 'menu') return toggleMenu();
   if (action === 'close-dialog') return $('#dialog').close('cancel');
   if (!store.ready) throw Error(bootError || 'Your workspace could not be opened.');
+  if (action === 'start-welcome') { await enterWorkspace(); if (!$('#workspace').hidden) await begin(welcomeType()); return; }
   if (action === 'create') return begin(element.dataset.type);
   if (action === 'new') return newPicker();
   if (action === 'library') { if (await canLeave()) { renderLibrary(); focusDesk(); } return; }

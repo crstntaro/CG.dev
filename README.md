@@ -4,7 +4,7 @@ A working document desk for Cristian Gannaban’s freelance work. The interface 
 
 ## Use it
 
-Open [CG.dev](https://crstntaro.github.io/CG.dev/) and choose **Open my workspace**, or **Take a look around** to add three clearly marked sample documents. No account or backend setup is required.
+Open [CG.dev](https://crstntaro.github.io/CG.dev/) to explore quotation, proposal, and invoice examples in a paper-toned document workbench. Choose **Draft a quotation / proposal / invoice** to open the selected editor, **Your library** to resume saved work, or **Explore a sample workspace** to add three clearly marked samples. No account or backend setup is required. Welcome examples are fictional and do not read saved client records or the private brand profile.
 
 For a local copy, install Node.js 20 or later and run:
 
@@ -55,10 +55,12 @@ Rendered workflows are also checked in Chromium at desktop, 390px, and 360px wid
 | `index.html` | Welcome page, workspace shell, and shared dialog |
 | `assets/js/studio.js` | Navigation, library, profile, editing actions, and backup UI |
 | `assets/js/editor.js` | Guided editor and data collection |
+| `assets/js/welcome.js` | Interactive public document examples and selected-type entry |
 | `assets/js/model.js` | Document validation, dates, currency math, and numbering |
 | `assets/js/workspace.js` | Atomic persistence, activity, recovery, and backup merge |
 | `assets/js/paper.js` | Escaped document rendering and icons |
 | `assets/css/studio.css` | Portfolio-inspired responsive interface |
+| `assets/css/welcome.css` | Paper-toned document workbench entrance |
 | `assets/css/document.css` | Document preview and print layout |
 | `scripts/serve.mjs` | Loopback-only local static server |
 
