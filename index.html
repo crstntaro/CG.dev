@@ -1,131 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CG.dev — Document System</title>
-<meta name="description" content="CG.dev — quotations, invoices & proposals for Cristian Gannaban.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/print.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c19">
+  <meta name="description" content="A considered workspace for quotations, proposals, and invoices. Made by Cristian Gannaban.">
+  <title>CG.dev — Document studio</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zen-old-mincho-500.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <link rel="stylesheet" href="assets/css/document.css">
+  <script type="module" src="assets/js/studio.js"></script>
 </head>
 <body>
-
-<!-- ===================== LANDING (3D / 8-bit) ===================== -->
-<section id="landing">
-  <canvas id="bg3d"></canvas>
-  <div class="scanlines"></div>
-  <div class="vignette"></div>
-
-  <div class="land-ui">
-    <div class="brandmark">CG<b>.dev</b></div>
-    <h1>DOCUMENT SYSTEM</h1>
-    <p>QUOTATIONS // INVOICES // PROPOSALS</p>
-
-    <form class="login-box" id="loginForm" autocomplete="off">
-      <div class="login-row"><span class="lk">EMAIL</span><input id="username" type="email" autocomplete="username" spellcheck="false"></div>
-      <div class="login-row"><span class="lk">PASS</span><input id="password" type="password" autocomplete="current-password"></div>
-      <div class="login-err" id="loginErr"></div>
-      <button class="enter-btn" id="loginBtn" type="submit">LOG IN</button>
-    </form>
-
-    <button class="enter-btn hidden" id="enterBtn">PRESS START</button>
-    <div class="hint" id="landHint">ENTER YOUR CREDENTIALS</div>
-  </div>
-</section>
-
-<!-- ===================== APP ===================== -->
-<main id="app" class="hidden">
-  <header class="topbar">
-    <div class="brandmark">CG<b>.dev</b></div>
-    <div class="spacer"></div>
-    <div class="crumb" id="crumb"><b>Dashboard</b></div>
-    <div class="spacer"></div>
-    <button class="btn icon sm" id="btnSound" title="Toggle sound"></button>
-    <button class="btn sm ghost" id="btnActivity" title="Activity log">Activity</button>
-    <button class="btn sm ghost" id="btnImport" title="Restore from backup">Import</button>
-    <button class="btn sm ghost" id="btnExport" title="Download a backup of all data">Export</button>
-    <button class="btn sm" id="btnSettings" title="Brand profile">Settings</button>
-    <button class="btn sm ghost" id="btnLogout" title="Sign out">Logout</button>
-  </header>
-
-  <!-- ---------- DASHBOARD ---------- -->
-  <section id="dashboard" class="wrap">
-    <div class="hero">
-      <div>
-        <h2>WELCOME BACK, CRISTIAN</h2>
-        <div class="sub">Create a new document or pick up where you left off.</div>
-      </div>
-    </div>
-
-    <div class="newgrid">
-      <button class="newcard" data-type="quotation">
-        <div class="ic quotation" data-icon="quotation"></div>
-        <h3>New Quotation</h3>
-        <p>Estimate a project with itemized pricing.</p>
-        <span class="go" data-icon="arrow"></span>
-      </button>
-      <button class="newcard" data-type="invoice">
-        <div class="ic invoice" data-icon="invoice"></div>
-        <h3>New Invoice</h3>
-        <p>Bill a client with due date &amp; payment info.</p>
-        <span class="go" data-icon="arrow"></span>
-      </button>
-      <button class="newcard" data-type="proposal">
-        <div class="ic proposal" data-icon="proposal"></div>
-        <h3>New Proposal</h3>
-        <p>Pitch the full scope, timeline &amp; budget.</p>
-        <span class="go" data-icon="arrow"></span>
-      </button>
-    </div>
-
-    <div class="libbar">
-      <h3>Your library</h3>
-      <span class="count-pill"><span id="docCount">0</span> docs</span>
-      <div class="filter-tabs">
-        <button data-f="all" class="active">All</button>
-        <button data-f="quotation">Quotations</button>
-        <button data-f="invoice">Invoices</button>
-        <button data-f="proposal">Proposals</button>
-      </div>
-      <div class="spacer" style="flex:1"></div>
-      <div class="search">
-        <span data-icon="search"></span>
-        <input id="searchInput" placeholder="Search by number, client...">
-      </div>
-    </div>
-
-    <div class="doclist" id="doclist"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <section id="welcome" aria-labelledby="welcome-title">
+    <header class="welcome-nav"><a class="wordmark" href="#welcome" aria-label="CG.dev home">CG<span>.</span><small>dev</small></a><span class="nav-caption">A document studio by Cristian</span><a class="quiet-link portfolio-link" href="https://crstntaro.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Back to portfolio <span aria-hidden="true">↗</span></a></header>
+    <main class="welcome-main" id="main-content">
+      <div class="welcome-copy"><p class="eyebrow"><span class="tiny-line"></span> Good work deserves a clear beginning.</p><h1 id="welcome-title">Your craft.<br>Your terms.<br><em>Beautifully clear.</em></h1><p class="welcome-description">From the first “let’s work together” to the final invoice. A thoughtful little workspace for the documents behind your work.</p><div class="welcome-actions"><button class="button primary" data-action="enter">Open my workspace <span data-icon="arrow"></span></button><button class="text-button" data-action="sample">Take a look around <span aria-hidden="true">↗</span></button></div><p class="privacy-note"><span data-icon="device"></span> Yours, on this browser. No account needed.<br><span>Keep a backup when you move between devices.</span></p><p id="boot-error" class="inline-error" role="alert" hidden></p></div>
+      <div class="welcome-art" aria-label="Illustration of a sample quotation" role="img"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-spark spark-one" aria-hidden="true">✳</span><span class="art-spark spark-two" aria-hidden="true">✧</span><div class="paper-back"></div><div class="sample-sheet"><div class="sample-sheet-top"><span class="sample-brand">CG<span>.</span></span><span class="sample-type">QUOTATION<br><b>QUO—001</b></span></div><div class="sample-rule"></div><span class="sample-kicker">A GOOD PLACE TO BEGIN</span><h2>A clearer vision.<br>A considered plan.</h2><p>Prepared for <b>Sample Studio</b></p><div class="sample-line"><span>Discovery & direction</span><span>01</span></div><div class="sample-line"><span>Design & development</span><span>02</span></div><div class="sample-line"><span>The finishing touches</span><span>03</span></div><div class="sample-sheet-bottom"><span>Thoughtfully put together.</span><span class="sample-seal">CG.</span></div></div><div class="art-label"><span class="status-dot"></span> A little structure. A lot more clarity.</div></div>
+      <div class="welcome-journey" id="how-it-works"><div><span class="journey-number">01</span><p><b>Agree on the work.</b><span>Quotations that set expectations.</span></p></div><div><span class="journey-number">02</span><p><b>Bring the idea together.</b><span>Proposals with a thoughtful plan.</span></p></div><div><span class="journey-number">03</span><p><b>Make the handover easy.</b><span>Invoices with a clear next step.</span></p></div></div>
+    </main>
+    <div class="recovery-download" id="recovery-download" hidden><button class="text-button" data-action="raw-backup">Download saved data for recovery <span aria-hidden="true">↗</span></button></div>
+    <footer class="welcome-footer"><span>Made with intention. © <span data-year></span> CG.dev</span><span>Less admin. More making.</span></footer>
   </section>
 
-  <!-- ---------- EDITOR (built by JS) ---------- -->
-  <section id="editor" class="wrap editor hidden"></section>
-</main>
-
-<!-- print target + toast -->
-<div id="print-root"></div>
-<div id="toast"></div>
-
-<!-- 3D engine (browser CDN) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<!-- Supabase (auth + database + RLS) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/supabase.js"></script>
-
-<!-- app scripts -->
-<script src="assets/js/sfx.js"></script>
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/templates.js"></script>
-<script src="assets/js/landing3d.js"></script>
-<script src="assets/js/app.js"></script>
-<script>
-  // fill small inline icons used in static HTML
-  document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICON[el.dataset.icon] || '');
-</script>
+  <div id="workspace" hidden>
+    <aside class="sidebar" aria-label="Workspace navigation"><a class="wordmark" href="#welcome" data-action="home" aria-label="CG.dev home">CG<span>.</span><small>dev</small></a><p class="sidebar-caption">DOCUMENT STUDIO</p><nav class="side-nav" aria-label="Document library"><button data-filter="all" class="active" aria-current="page"><span data-icon="grid"></span><span>All documents</span><span class="nav-count" data-count="all">0</span></button><button data-filter="draft"><span data-icon="edit"></span><span>Drafts</span><span class="nav-count" data-count="draft">0</span></button><span class="nav-divider"></span><button data-filter="quotation"><span data-icon="quotation"></span><span>Quotations</span><span class="nav-count" data-count="quotation">0</span></button><button data-filter="proposal"><span data-icon="proposal"></span><span>Proposals</span><span class="nav-count" data-count="proposal">0</span></button><button data-filter="invoice"><span data-icon="invoice"></span><span>Invoices</span><span class="nav-count" data-count="invoice">0</span></button></nav><div class="sidebar-bottom"><button class="side-action" data-action="activity"><span data-icon="clock"></span>Activity</button><button class="side-action" data-action="backup"><span data-icon="download"></span>Backups & restore</button><button class="side-action" data-action="profile"><span data-icon="settings"></span>Your profile</button><div class="storage-note"><span class="status-dot"></span><div><b>Saved on this browser</b><span>Private to this browser profile.<br>Download a backup to keep a copy.</span></div></div><a class="sidebar-credit" href="https://crstntaro.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Made by Cristian <span aria-hidden="true">↗</span></a></div></aside>
+    <div class="workspace-main"><header class="workspace-header"><button class="icon-button mobile-menu" data-action="menu" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button><span id="breadcrumb">Workspace <span>/</span> Your library</span><div class="header-actions"><span class="header-date" id="today-label"></span><button class="button primary compact" data-action="new"><span data-icon="plus"></span>New document</button></div></header><div id="conflict-banner" class="conflict-banner" role="status" hidden>This workspace changed in another tab.<button class="text-button" data-action="reload">Reload saved workspace</button></div><main id="desk" tabindex="-1"></main><footer class="workspace-footer"><span>A little structure for the work you love.</span><a href="#welcome" data-action="home">CG.dev <span aria-hidden="true">↗</span></a></footer></div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><p class="eyebrow" id="dialog-eyebrow">YOUR WORKSPACE</p><h2 id="dialog-title"></h2></div><button class="icon-button" data-action="close-dialog" aria-label="Close dialog"><span data-icon="close"></span></button></div><div id="dialog-body"></div><div id="dialog-actions" class="dialog-actions"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="print-root"></div>
+  <noscript><div class="noscript">CG.dev needs JavaScript to create and save documents. Enable it in your browser to open your workspace.</div></noscript>
 </body>
 </html>

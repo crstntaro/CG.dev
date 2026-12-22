@@ -1,82 +1,65 @@
-# CG.dev — Document System
+# CG.dev — Document studio
 
-Retro 8-bit generator for **quotations, invoices & proposals**. Static front-end
-(HTML/CSS/JS) backed by **Supabase** for authentication, storage, and per-user
-**Row-Level Security (RLS)** — so documents are only ever visible to their owner.
+A working document desk for Cristian Gannaban’s freelance work. The interface shares the portfolio’s charcoal, cream, coral, and self-hosted Zen typography. Quotations, proposals, and invoices follow a four-step flow: **People → Scope → Details → Review**.
 
----
+## Use it
 
-## Features
+Open [CG.dev](https://crstntaro.github.io/CG.dev/) and choose **Open my workspace**, or **Take a look around** to add three clearly marked sample documents. No account or backend setup is required.
 
-- Create / **edit** / duplicate / delete quotations, invoices, proposals
-- Real email + password login (Supabase Auth) — no more hard-coded passwords
-- **Activity log** — every create, edit, delete, duplicate, import & export is recorded
-- Per-user **RLS**: the database refuses to return another user's rows
-- PDF export, JSON backup import/export, brand profile settings
+For a local copy, install Node.js 20 or later and run:
 
----
-
-## One-time setup
-
-### 1. Create a Supabase project
-<https://supabase.com> → New project. Note your **Project URL** and **anon public key**
-(Project Settings → API).
-
-### 2. Create the database + security policies
-Supabase dashboard → **SQL Editor** → paste and run [`supabase/schema.sql`](supabase/schema.sql).
-This creates the `documents`, `settings`, and `activity_log` tables and enables RLS
-with owner-only policies.
-
-### 3. Create your login
-Dashboard → **Authentication → Users → Add user** (set email + password and mark it
-confirmed). To keep yourself the only user, go to **Authentication → Providers → Email**
-and turn **"Allow new users to sign up"** OFF.
-
-### 4. Add your keys locally
-Copy the example config and fill in your values:
-
-```bash
-cp assets/js/config.example.js assets/js/config.js
+```sh
+npm start
 ```
 
-Edit `assets/js/config.js`:
+Open <http://127.0.0.1:4395/CG.dev/>. There are no runtime dependencies, installation step, or build step. Any static host works. Asset paths are relative, including under the GitHub Pages `/CG.dev/` path.
 
-```js
-window.CG_CONFIG = {
-  SUPABASE_URL: 'https://YOUR-PROJECT-REF.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR-PUBLIC-ANON-KEY'
-};
+## What works
+
+- Create, edit, duplicate, search, filter, and delete all three document types.
+- Guided client details, line items, discount/tax adjustments, dates, currencies, issuer details, notes, and terms.
+- Proposal introductions and editable sections for scope, timeline, or other project details.
+- Live A4 preview and browser **Print / save PDF**, with pagination for longer proposals. Incomplete drafts can be saved; PDF export checks the client, line items, dates, and issuer first.
+- Convert a quotation or proposal into a separate draft invoice without altering the original.
+- Edit a reusable brand profile. Existing documents keep a snapshot of their issuer details.
+- Recover unfinished edits after a reload, with save/discard controls before leaving the editor.
+- Download JSON backups and restore validated backups, including the earlier `{settings, docs, exportedAt}` format. Restore merges documents and keeps existing copies on ID/number conflicts. Importing the backup’s profile is optional.
+- Track the most recent 200 workspace actions. Paid/sent/etc. are manual tracking states; sent invoices past their due date display as overdue.
+- Use keyboard-accessible dialogs, responsive navigation, mobile edit/preview controls, and reduced-motion settings.
+
+## Where your data lives
+
+Documents, profile, and activity use the browser’s `localStorage` under `cgdev.workspace.v2`. An unfinished editing session uses `cgdev.recovery.v2`. Documents are **not uploaded to GitHub or a server**. Hosting the code does not publish saved documents.
+
+This is a **device-local workspace**, not an authenticated cloud account. Browser storage is accessible to someone using the same browser profile and to scripts on the same origin; it is not an encrypted vault. Clearing browser data, using a private window, or changing browsers/devices can remove or separate records. Download backups regularly and store them privately; they contain client details. Cross-device transfer uses backup/restore.
+
+The previous release required a configured Supabase account and otherwise stopped at sign-in. This release works locally instead. It does not read, modify, delete, or sync previous cloud records. The previous owner-only database schema is retained in `supabase/schema.sql` for a future cloud integration; it is not used by the new app. Import an existing JSON backup to bring old documents into this workspace. A legacy local brand profile is migrated when available.
+
+No email is sent and no payment is processed. A PDF opens the browser print dialog; choose **Save as PDF** and select A4 if needed. Currency changes relabel values rather than perform exchange-rate conversion. Totals are grouped by currency in the library. Rounding uses each currency’s minor units, discounts are capped at the subtotal, and tax follows the discount.
+
+## Reliability and validation
+
+```sh
+npm run check
+npm test
 ```
 
-`config.js` is **git-ignored**. The anon key is safe to expose in a browser — it does
-nothing without a logged-in session, and RLS gates every row. **Never** put the
-`service_role` key anywhere in this project; it bypasses RLS.
+The Node tests cover persistence, money rounding, failed writes, stale tabs, document conversion, numbering after deletion/import, issuer snapshots, backup validation, atomic imports, and draft recovery. Writes commit to storage before replacing in-memory state. A stale tab cannot overwrite a newer saved revision. Malformed imports are checked in full before changes are committed. The browser import limit is 10 MB; the workspace limit is 2,000 documents, with 200 line items and 50 proposal sections per document. Actual capacity also depends on the browser’s storage quota.
 
-### 5. Run it
-Any static server works, e.g.:
+Rendered workflows are also checked in Chromium at desktop, 390px, and 360px widths, including PDF pagination, backup download/restore, simulated quota errors, and draft recovery.
 
-```bash
-python -m http.server 8080
-```
+## Structure
 
-Then open <http://localhost:8080>.
+| File | Purpose |
+| --- | --- |
+| `index.html` | Welcome page, workspace shell, and shared dialog |
+| `assets/js/studio.js` | Navigation, library, profile, editing actions, and backup UI |
+| `assets/js/editor.js` | Guided editor and data collection |
+| `assets/js/model.js` | Document validation, dates, currency math, and numbering |
+| `assets/js/workspace.js` | Atomic persistence, activity, recovery, and backup merge |
+| `assets/js/paper.js` | Escaped document rendering and icons |
+| `assets/css/studio.css` | Portfolio-inspired responsive interface |
+| `assets/css/document.css` | Document preview and print layout |
+| `scripts/serve.mjs` | Loopback-only local static server |
 
----
-
-## Hosting on GitHub Pages
-Push to the repo, then Settings → Pages → deploy from branch. Because `config.js` is
-git-ignored, add your keys to the host (commit a `config.js` to the deploy branch only,
-or inline the two values). The anon key being public is by design — your data stays
-protected by RLS and your password.
-
----
-
-## Security model (read this)
-
-- **Your data is protected by RLS, not by the front-end.** Even though the anon key is
-  public, the database only returns rows where `user_id = auth.uid()`. No session → no rows.
-- **Use a strong, unique password** for your Supabase user. That password is now the only
-  thing standing between someone and your documents.
-- The old client-side password (`Pogiakotaro2!`) has been **removed from the code**.
-  If it was ever pushed anywhere, consider it burned — change it everywhere you used it.
-- Keep the repo **private** and never commit `config.js`, `.env`, or the `service_role` key.
+Fonts are served locally. Attribution and SIL OFL licenses are retained in `assets/fonts/` and [THIRD-PARTY.md](THIRD-PARTY.md).

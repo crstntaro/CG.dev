@@ -13,11 +13,16 @@ secrets/
 
 # ---- Backups exported by the app ----
 cgdev-backup-*.json
+cgdev-recovery-*.json
+*.pdf
 
 # ---- Dependencies / build ----
 node_modules/
 dist/
 .cache/
+.sites-runtime/
+test-results/
+playwright-report/
 
 # ---- OS / editor cruft ----
 .DS_Store
