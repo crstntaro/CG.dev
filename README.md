@@ -4,15 +4,13 @@ A working document desk for Cristian Gannaban’s freelance work. The interface 
 
 ## Use it
 
-Open [CG.dev](https://crstntaro.github.io/CG.dev/) to explore quotation, proposal, and invoice examples in a paper-toned document workbench. Choose **Draft a quotation / proposal / invoice** to open the selected editor, **Your library** to resume saved work, or **Explore a sample workspace** to add three clearly marked samples. No account or backend setup is required. Welcome examples are fictional and do not read saved client records or the private brand profile.
+The original [CG.dev address](https://crstntaro.github.io/CG.dev/) opens the owner-only [private workspace](https://taro-private-workspaces.meanderinghero5.chatgpt.site/login?app=cg). The working application is served by a protected backend with a server-verified login. GitHub Pages contains only the sign-in and browser-record transfer entry. No password, password verifier, session secret, client documents or private profile is included in this public repository.
 
-For a local copy, install Node.js 20 or later and run:
+If this browser has old saved work, choose **Sign in & move my work** at the original address. The transfer opens the protected site, requires successful sign-in and validates both window origins and a random nonce. Existing destination records win conflicts; the originals remain saved. An authenticated backup download is also available.
 
-```sh
-npm start
-```
+Documents still stay on the current browser; use the app's backup export to move between devices. The animated login is shared with Taro, and either app can sign out the server session for both. The portfolio shows screenshot previews only.
 
-Open <http://127.0.0.1:4395/CG.dev/>. There are no runtime dependencies, installation step, or build step. Any static host works. Asset paths are relative, including under the GitHub Pages `/CG.dev/` path.
+For local development, `npm start` serves the public entry at <http://127.0.0.1:4395/CG.dev/>. Full private application hosting and account secrets are maintained separately in the owner-only Sites project.
 
 ## What works
 
@@ -31,9 +29,9 @@ Open <http://127.0.0.1:4395/CG.dev/>. There are no runtime dependencies, install
 
 Documents, profile, and activity use the browser’s `localStorage` under `cgdev.workspace.v2`. An unfinished editing session uses `cgdev.recovery.v2`. Documents are **not uploaded to GitHub or a server**. Hosting the code does not publish saved documents.
 
-This is a **device-local workspace**, not an authenticated cloud account. Browser storage is accessible to someone using the same browser profile and to scripts on the same origin; it is not an encrypted vault. Clearing browser data, using a private window, or changing browsers/devices can remove or separate records. Download backups regularly and store them privately; they contain client details. Cross-device transfer uses backup/restore.
+The hosted workspace requires sign-in; documents are stored in a **device-local workspace**. Browser storage is accessible to someone using the same browser profile and to scripts on the same origin; it is not an encrypted vault. Clearing browser data, using a private window, or changing browsers/devices can remove or separate records. Download backups regularly and store them privately; they contain client details. Cross-device transfer uses backup/restore.
 
-The previous release required a configured Supabase account and otherwise stopped at sign-in. This release works locally instead. It does not read, modify, delete, or sync previous cloud records. The previous owner-only database schema is retained in `supabase/schema.sql` for a future cloud integration; it is not used by the new app. Import an existing JSON backup to bring old documents into this workspace. A legacy local brand profile is migrated when available.
+The previous release required a configured Supabase account and otherwise stopped at sign-in. The editor continues to use browser-local document storage. It does not read, modify, delete, or sync previous cloud records. The previous owner-only database schema is retained in `supabase/schema.sql` for a future cloud integration; it is not used by the new app. Import an existing JSON backup to bring old documents into this workspace. A legacy local brand profile is migrated when available.
 
 No email is sent and no payment is processed. A PDF opens the browser print dialog; choose **Save as PDF** and select A4 if needed. Currency changes relabel values rather than perform exchange-rate conversion. Totals are grouped by currency in the library. Rounding uses each currency’s minor units, discounts are capped at the subtotal, and tax follows the discount.
 
