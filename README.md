@@ -1,6 +1,6 @@
 # CG.dev — Document studio
 
-A working document desk for Cristian Gannaban’s freelance work. The interface shares the portfolio’s charcoal, cream, coral, and self-hosted Zen typography. Quotations, proposals, and invoices follow a four-step flow: **People → Scope → Details → Review**.
+A working document desk for Cristian Gannaban’s freelance work. The interface keeps the portfolio’s self-hosted Zen typography and considered layout, with a distinct ink, sage, and cool-paper palette. Quotations, proposals, and invoices follow a four-step flow: **People → Scope → Details → Review**.
 
 ## Use it
 
