@@ -32,7 +32,7 @@ async function modal(title, body, buttons = [], eyebrow = 'YOUR WORKSPACE') {
 }
 $('#dialog').addEventListener('close', () => {
   document.documentElement.style.overflow = ''; const resolve = modalResolve; modalResolve = null; const result = $('#dialog').returnValue || 'cancel'; resolve?.(result);
-  if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true }); else $('#desk').focus({ preventScroll: true });
+  if (modalOpener?.isConnected && getComputedStyle(modalOpener).visibility !== 'hidden') modalOpener.focus({ preventScroll: true }); else $('#desk').focus({ preventScroll: true });
 });
 $('#dialog').addEventListener('click', event => { if (event.target.closest('[data-dialog-result]')) $('#dialog').close(event.target.closest('[data-dialog-result]').dataset.dialogResult); else if (event.target === $('#dialog')) { const r = $('#dialog').getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) $('#dialog').close('cancel'); } });
 $('#dialog').addEventListener('keydown', event => {
